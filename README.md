@@ -1,42 +1,56 @@
-# Synthetic String DSL  
-### Domain-Specific Language for Physical-Model Stringed Music
+# Luthier
+### Physical-Model Stringed Music System
 
 ## Overview
 
-This project is an open-source **Domain-Specific Language (DSL)** and rendering engine for composing and synthesizing **stringed instrument music** using physical modeling.
+**Luthier** is an open-source system for composing and rendering stringed music using **physical modeling** rather than samples, MIDI, or traditional notation.
 
-Instead of traditional notation, MIDI, or DAW timelines, music is written as plain-text “sheet music” that describes musical intent: plucks, slides, mutes, timing, and structure. That text is then compiled and rendered into real audio using a physical string simulation.
+Music in Luthier is written as text using a domain-specific language called the **Luthier DSL**.
+That text acts as “sheet music” describing intent — plucks, slides, mutes, timing, and structure — which is then compiled and rendered into real audio by a physical string simulation engine.
 
-The result sits somewhere between sheet music, algorithmic composition, and a playable instrument model.
+The result sits somewhere between:
+- sheet music
+- algorithmic composition
+- and a playable instrument model
 
-This repository includes:
-- A DSL for describing stringed music
-- A compiler that converts DSL into timed events
-- A physical string synthesis engine
-- Offline WAV rendering
-- Optional MP3 export
-- Example compositions, including an electronic klezmer–inspired piece
+The music lives in text files.
+The code exists to make those files audible.
 
-The music itself lives in the DSL files. The code exists to make those files audible.
+## Naming: Luthier vs. Luthier DSL
+
+This project intentionally distinguishes between the system and the language:
+
+- **Luthier**
+  Refers to the overall project: the engine, compiler, renderer, and physical instrument model.
+
+- **Luthier DSL**
+  Refers specifically to the domain-specific language used to write musical scores for Luthier.
+
+The name *Luthier* comes from the craftsperson who builds stringed instruments.
+It reflects the project’s focus on resonance, tension, decay, and expressive physical behavior — not sample playback or MIDI abstraction.
 
 ## Why This Exists
 
-Most music tools separate composition from sound.  
-This project deliberately does not.
+Most music tools separate composition from sound.
+Luthier deliberately does not.
 
-Here, the score *is* the code. Timing is explicit. Physical behavior matters. Musical structure is intentional rather than implicit.
+Here:
+- the score *is* the code
+- timing is explicit
+- physical behavior matters
+- structure is intentional rather than implicit
 
-This DSL was created to explore a different way of composing:
+Luthier was created to explore a different way of composing:
 - writing music as structured text
 - thinking in gestures instead of grids
 - letting physical models shape expression
 - treating composition as a designed system
 
-On a personal level, this project also began as a message to family — a way of showing that engineering, creativity, and emotion can coexist in the same artifact. That origin is not hidden, because it is part of the point.
+On a personal level, this project also began as a message to family — a way of showing that engineering, creativity, and emotion can coexist in the same artifact.
 
-## What the DSL Looks Like
+## What the Luthier DSL Looks Like
 
-Music is written as plain text instructions. For example:
+Music is written as plain text instructions using the **Luthier DSL**:
 
     @tempo 68
 
@@ -56,8 +70,8 @@ Conceptually:
 - `mute` damps string energy
 - structure emerges from sequencing
 
-There is no piano roll, no MIDI grid, and no notation parser.  
-The text itself is the score.
+There is no piano roll, no MIDI grid, and no notation parser.
+The text itself is the score, written in the Luthier DSL.
 
 ## Project Structure
 
@@ -81,38 +95,38 @@ A typical layout looks like this:
 
     README.md
 
-Exact filenames may change, but the architecture is stable.
+Exact filenames may evolve, but the architecture is stable.
 
 ## How Rendering Works
 
 The pipeline is intentionally simple and explicit:
 
-    DSL text
+    Luthier DSL (text)
       → abstract syntax tree
         → timed string events
           → physical string simulation
             → WAV (lossless)
               → MP3 (optional)
 
-WAV is the authoritative output.  
+WAV is the authoritative output.
 Compressed formats are build artifacts.
 
-Rendering is offline and deterministic, making the system reproducible and suitable for long-form compositions.
+Rendering is offline and deterministic.
 
 ## Requirements
 
-**Required**
+Required:
 - Python 3.9 or newer
-- Python standard library (for WAV rendering)
+- Python standard library
 
-**Optional (for MP3 export)**
+Optional (for MP3 export):
 - ffmpeg
 
-On Windows, ffmpeg can be installed with:
+On Windows:
 
     winget install ffmpeg
 
-Verify installation with:
+Verify:
 
     ffmpeg -version
 
@@ -122,55 +136,39 @@ Render a DSL file to WAV:
 
     python render_wav.py dsl/ronco_concerto_fsharp_minor.dsl out.wav
 
-Convert the WAV file to MP3:
+Convert to MP3:
 
     ffmpeg -y -i out.wav -codec:a libmp3lame -b:a 192k out.mp3
 
 ## Philosophy
 
-This project intentionally avoids:
+Luthier intentionally avoids:
 - MIDI abstractions
 - real-time performance constraints
 - GUI-first workflows
-- hidden timing behavior
 
 Instead, it embraces:
 - composition as text
 - physical modeling over samples
 - time as an explicit dimension
-- music as a designed system
 
-It is not meant to replace traditional tools.  
+It is not meant to replace traditional tools.
 It is meant to create a new space between code and music.
 
 ## Status
 
 This is an early but functional system.
 
-The DSL, compiler, and renderer are stable enough for:
-- experimentation
-- composition
-- sharing
-- extension
-
-Future directions may include:
-- additional articulations
-- expressive timing curves
-- multiple instrument types
-- alternate physical models
-- formal grammar documentation
+The Luthier DSL, compiler, and renderer are stable enough for experimentation, composition, sharing, and extension.
 
 ## License
 
 Open source.
 
-Intended for learning, experimentation, composition, and reuse.  
 A permissive license such as **MIT** or **Apache-2.0** is recommended.
 
 ## A Note
 
-This repository exists because someone wanted to write music differently, understand sound deeply, and leave behind an artifact that says:
+This repository exists because someone wanted to write music differently and understand sound deeply.
 
 *This is how I think, and this is what I love.*
-
-If that resonates with you, welcome.
